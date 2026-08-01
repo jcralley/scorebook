@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 // the dev server serves it at / and `vite build` can resolve it as the entry.
 export default defineConfig({
   root: 'src',
+  // Bind to all interfaces (0.0.0.0) so the dev server is reachable from the host
+  // when running inside a devcontainer; the default localhost-only bind is not forwarded.
+  server: { host: true },
   build: {
     outDir: '../dist',
     emptyOutDir: true,
