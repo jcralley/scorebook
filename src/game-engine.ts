@@ -361,6 +361,12 @@ export function applyEvent(state: GameState | null, event: GameEvent): GameState
       return { ...s, [event.side]: { ...team, battingOrder } }
     }
 
+    case 'TEAM_RENAMED': {
+      const s = nonNull(state)
+      const team = s[event.side]
+      return { ...s, [event.side]: { ...team, name: event.name } }
+    }
+
     case 'PITCHER_SET': {
       const s = nonNull(state)
       const team = s[event.side]
