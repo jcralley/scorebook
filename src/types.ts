@@ -80,6 +80,7 @@ export type GameEvent =
       rules: GameRules
     }
   | { type: 'BATTING_SLOT_SET'; side: 'away' | 'home'; slot: number; entry: BattingSlot }
+  | { type: 'TEAM_RENAMED'; side: 'away' | 'home'; name: string }
   | { type: 'PITCHER_SET'; side: 'away' | 'home'; pitcher: Player }
   | { type: 'DH_VACATED'; side: 'away' | 'home'; slot: number; newDefensivePos: string }
   | {
